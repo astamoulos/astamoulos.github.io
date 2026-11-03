@@ -1,10 +1,9 @@
 {
   "site": {
     "title": "mynutrihome",
-    "base_url": "https://nutrition-demo.netlify.app",
+    "base_url": "https://mynutrihome.gr",
     "base_path": "/",
-    "trailing_slash": false,
-    "favicon": "/images/pink.png",
+    "favicon": "/images/favicon.png",
     "logo": "/images/pink.png",
     "logo_darkmode": "/images/white.png",
     "logo_width": "58",
@@ -52,7 +51,7 @@
 
   "metadata": {
     "meta_author": "mynutrihome",
-    "meta_image": "/images/og-image.png",
+    "meta_image": "/images/og-image.jpg",
     "meta_description": "Ολιστική διατροφική καθοδήγηση για απώλεια βάρους, αθλητική απόδοση και κλινική υποστήριξη."
   }
 }

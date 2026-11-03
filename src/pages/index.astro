@@ -48,8 +48,9 @@ const { banner, features } = homepage.data;
                 src={banner.image}
                 height={380}
                 width={1200}
-                alt="banner"
+                alt="Διαιτολόγος με μεζούρα στο γραφείο, με φορητό υπολογιστή και ένα μήλο"
                 class="mx-auto w-full max-w-5xl"
+                loading="eager"
                 format="webp"
               />
             </div>
@@ -76,7 +77,7 @@ const { banner, features } = homepage.data;
         {
           features.map((feature, index: number) => (
             <div class="mb-8 md:col-6 lg:col-4">
-              <div class={`service-card h-full rounded-xl border border-border bg-body p-6 dark:border-darkmode-border dark:bg-darkmode-body ${index % 2 === 1 && "service-card-alt"}`}>
+              <div class={`service-card h-full rounded-xl border border-border bg-body p-6 dark:border-darkmode-border dark:bg-darkmode-body ${index % 2 === 1 ? "service-card-alt" : ""}`}>
                 <ImageMod
                   src={feature.image}
                   height={220}
@@ -87,9 +88,19 @@ const { banner, features } = homepage.data;
                 />
                 <h3 set:html={markdownify(feature.title)} class="h5 mb-3" />
                 <p set:html={markdownify(feature.content)} class="mb-5" />
-                <a class="btn btn-outline-primary btn-sm" href="/services">
-                  Δείτε λεπτομέρειες
-                </a>
+                <ul class="mb-5 list-disc space-y-2 pl-5">
+                  {feature.bulletpoints.map((bulletpoint: string) => (
+                    <li>{bulletpoint}</li>
+                  ))}
+                </ul>
+                {feature.button.enable && (
+                  <a
+                    class="btn btn-outline-primary btn-sm"
+                    href={feature.button.link}
+                  >
+                    {feature.button.label}
+                  </a>
+                )}
               </div>
             </div>
           ))

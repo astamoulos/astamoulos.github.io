@@ -1,7 +1,7 @@
 {
-  "name": "deeply-jet",
+  "name": "mynutrihome",
   "version": "6.0.4",
-  "description": "Astro and Tailwindcss boilerplate",
+  "description": "Website for mynutrihome.gr",
   "author": "zeon.studio",
   "license": "MIT",
   "packageManager": "yarn@1.22.22",
@@ -13,9 +13,7 @@
     "check": "astro check",
     "format": "prettier -w ./src",
     "generate-json": "node scripts/jsonGenerator.js",
-    "remove-darkmode": "node scripts/removeDarkmode.js && yarn format",
-    "deploy:cf-workers": "npm run build && wrangler deploy",
-    "preview:cf-workers": "npm run build && wrangler dev"
+    "remove-darkmode": "node scripts/removeDarkmode.js && yarn format"
   },
   "dependencies": {
     "@astrojs/check": "0.9.8",
@@ -32,7 +30,6 @@
     "github-slugger": "^2.0.0",
     "gray-matter": "^4.0.3",
     "marked": "^17.0.6",
-    "prop-types": "^15.8.1",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "react-icons": "^5.6.0",
@@ -55,8 +52,7 @@
     "prettier-plugin-tailwindcss": "^0.7.2",
     "tailwind-bootstrap-grid": "^7.0.0",
     "tailwindcss": "^4.2.2",
-    "typescript": "^6.0.2",
-    "wrangler": "^4.80.0"
+    "typescript": "^6.0.2"
   },
   "overrides": {
     "typescript": "$typescript",

@@ -245,13 +245,13 @@ const SearchResult = ({
                 ></path>
               </svg>
               <p className="mt-4">
-                No results for &quot;<strong>{searchString}</strong>&quot;
+                Δεν βρέθηκαν αποτελέσματα για &quot;<strong>{searchString}</strong>&quot;
               </p>
             </div>
           )}
         </div>
       ) : (
-        <div className="py-8 text-center">Type something to search...</div>
+        <div className="py-8 text-center">Πληκτρολογήστε για αναζήτηση...</div>
       )}
     </div>
   );

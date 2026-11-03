@@ -5,7 +5,6 @@ import path from "node:path";
   const rootDirs = ["src/pages", "src/hooks", "src/layouts", "src/styles"];
 
   const deleteAssetList = [
-    "public/images/logo-darkmode.png",
     "src/layouts/components/ThemeSwitcher.astro",
   ];
 
