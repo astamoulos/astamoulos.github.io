@@ -4,10 +4,10 @@
     "base_url": "https://mynutrihome.gr",
     "base_path": "/",
     "favicon": "/images/favicon.png",
-    "logo": "/images/pink.png",
-    "logo_darkmode": "/images/white.png",
-    "logo_width": "58",
-    "logo_height": "62",
+    "logo": "/images/logo-mark.png",
+    "logo_darkmode": "/images/logo-mark.png",
+    "logo_width": "55",
+    "logo_height": "44",
     "logo_text": "mynutrihome"
   },
 

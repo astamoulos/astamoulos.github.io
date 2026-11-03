@@ -53,6 +53,28 @@ const contactCollection = defineCollection({
   }),
 });
 
+// services collection schema
+const servicesCollection = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "src/content/services" }),
+  schema: z.object({
+    ...commonFields,
+    intro: z.string(),
+    steps_title: z.string(),
+    steps: z.array(
+      z.object({ title: z.string(), icon: z.string(), content: z.string() }),
+    ),
+    packages_title: z.string(),
+    packages: z.array(
+      z.object({
+        title: z.string(),
+        icon: z.string(),
+        items: z.array(z.string()),
+      }),
+    ),
+    cta: z.object({ title: z.string(), label: z.string(), link: z.string() }),
+  }),
+});
+
 // Homepage collection schema
 const homepageCollection = defineCollection({
   loader: glob({ pattern: "**/-*.{md,mdx}", base: "src/content/homepage" }),
@@ -70,7 +92,7 @@ const homepageCollection = defineCollection({
     features: z.array(
       z.object({
         title: z.string(),
-        image: z.string(),
+        icon: z.string(),
         content: z.string(),
         bulletpoints: z.array(z.string()),
         button: z.object({
@@ -115,7 +137,6 @@ const testimonialSectionCollection = defineCollection({
     testimonials: z.array(
       z.object({
         name: z.string(),
-        avatar: z.string(),
         designation: z.string(),
         content: z.string(),
       }),
@@ -131,6 +152,7 @@ export const collections = {
   pages: pagesCollection,
   about: aboutCollection,
   contact: contactCollection,
+  services: servicesCollection,
 
   // sections
   ctaSection: ctaSectionCollection,

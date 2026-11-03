@@ -30,17 +30,19 @@ if (contactIndex.data.draft) {
 
           <div class="rounded bg-light p-4 dark:bg-darkmode-light">
             <h3 class="h5 mb-4 px-2 pt-2">Φόρμα Επικοινωνίας</h3>
-            <iframe
-              title="Google Contact Form"
-              src="https://docs.google.com/forms/d/e/1FAIpQLSdQ57aw07G2MIjat2Aosd8sE61X0RvIhk95S9gqhjFXEHfukA/viewform?embedded=true"
-              class="h-[920px] w-full rounded border-0"
-              loading="lazy"
-            >
-            </iframe>
+            <div class="overflow-hidden rounded-lg bg-white">
+              <iframe
+                title="Google Contact Form"
+                src="https://docs.google.com/forms/d/e/1FAIpQLSdQ57aw07G2MIjat2Aosd8sE61X0RvIhk95S9gqhjFXEHfukA/viewform?embedded=true"
+                class="block h-[2500px] w-full border-0 md:h-[1950px]"
+                loading="lazy"
+              >
+              </iframe>
+            </div>
           </div>
         </div>
 
-        <div class="mx-auto md:col-10 lg:col-6">
+        <div class="mx-auto self-start md:col-10 lg:sticky lg:top-24 lg:col-6">
           <div class="rounded bg-light p-4 dark:bg-darkmode-light">
             <h3 class="h5 mb-2 px-2 pt-2">Το γραφείο στον χάρτη</h3>
             <p class="mb-4 px-2">Κ. Καρτάλη 172, Βόλος 382 21</p>

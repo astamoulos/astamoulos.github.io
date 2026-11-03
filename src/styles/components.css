@@ -56,8 +56,24 @@
   box-shadow: 0 18px 38px rgba(244, 184, 96, 0.2);
 }
 
+.testimonial-slides > .swiper-slide {
+  /* !important: Swiper's own CSS is unlayered, so it beats layered styles */
+  display: flex !important;
+  height: auto !important;
+}
+
 .testimonial-card {
   @apply transition-all duration-300;
+}
+
+/* tinted circle behind line icons */
+.icon-badge {
+  @apply flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary dark:bg-darkmode-primary/15 dark:text-darkmode-primary;
+}
+
+.icon-badge svg {
+  @apply h-7 w-7;
+  stroke-width: 1.5;
 }
 
 .testimonial-card:hover {

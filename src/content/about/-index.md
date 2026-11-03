@@ -2,7 +2,6 @@
 title: "Σχετικά με εμένα"
 meta_title: "Σχετικά"
 description: "Η φιλοσοφία μου στη διατροφή βασίζεται στην ολιστική προσέγγιση και την ανθρώπινη υποστήριξη."
-image: "/images/image-placeholder.png"
 draft: false
 ---
 

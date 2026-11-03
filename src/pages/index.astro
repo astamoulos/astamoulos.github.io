@@ -1,5 +1,6 @@
 ---
 import ImageMod from "@/components/ImageMod.astro";
+import DynamicIcon from "@/helpers/DynamicIcon";
 import Base from "@/layouts/Base.astro";
 import { getListPage } from "@/lib/contentParser.astro";
 import { markdownify } from "@/lib/utils/textConverter";
@@ -49,7 +50,7 @@ const { banner, features } = homepage.data;
                 height={380}
                 width={1200}
                 alt="Διαιτολόγος με μεζούρα στο γραφείο, με φορητό υπολογιστή και ένα μήλο"
-                class="mx-auto w-full max-w-5xl"
+                class="mx-auto w-full max-w-5xl rounded-2xl shadow-xl dark:brightness-[.82]"
                 loading="eager"
                 format="webp"
               />
@@ -77,15 +78,10 @@ const { banner, features } = homepage.data;
         {
           features.map((feature, index: number) => (
             <div class="mb-8 md:col-6 lg:col-4">
-              <div class={`service-card h-full rounded-xl border border-border bg-body p-6 dark:border-darkmode-border dark:bg-darkmode-body ${index % 2 === 1 ? "service-card-alt" : ""}`}>
-                <ImageMod
-                  src={feature.image}
-                  height={220}
-                  width={400}
-                  alt={feature.title}
-                  class="mb-5 w-full rounded"
-                  format="webp"
-                />
+              <div class={`service-card flex h-full flex-col rounded-xl border border-border bg-body p-6 dark:border-darkmode-border dark:bg-darkmode-body ${index % 2 === 1 ? "service-card-alt" : ""}`}>
+                <span class="icon-badge mb-5">
+                  <DynamicIcon icon={feature.icon} aria-hidden="true" />
+                </span>
                 <h3 set:html={markdownify(feature.title)} class="h5 mb-3" />
                 <p set:html={markdownify(feature.content)} class="mb-5" />
                 <ul class="mb-5 list-disc space-y-2 pl-5">
@@ -95,7 +91,7 @@ const { banner, features } = homepage.data;
                 </ul>
                 {feature.button.enable && (
                   <a
-                    class="btn btn-outline-primary btn-sm"
+                    class="btn btn-outline-primary btn-sm mt-auto self-start"
                     href={feature.button.link}
                   >
                     {feature.button.label}

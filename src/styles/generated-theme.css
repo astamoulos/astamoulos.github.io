@@ -6,7 +6,7 @@
 
 @theme {
   /* === Colors === */
-  --color-primary: #ED6A5A;
+  --color-primary: #CC4635;
   --color-body: #F9F4EF;
   --color-border: #E8D6C9;
   --color-light: #F3E6DC;
@@ -26,8 +26,8 @@
   --color-darkmode-text-light: #B89E92;
 
   /* === Font Families === */
-  --font-primary: Lato, sans-serif;
-  --font-secondary: Merriweather, serif;
+  --font-primary: Source Sans 3, sans-serif;
+  --font-secondary: Source Serif 4, serif;
 
   /* === Font Sizes === */
   --text-base: 16px;

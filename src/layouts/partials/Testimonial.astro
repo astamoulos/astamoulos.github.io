@@ -1,5 +1,5 @@
 ---
-import ImageMod from "@/components/ImageMod.astro";
+import { FaStar } from "react-icons/fa6";
 import { markdownify } from "@/lib/utils/textConverter";
 import {
   Swiper,
@@ -15,8 +15,9 @@ const swiperOptions: SwiperOptions = {
   spaceBetween: 24,
   loop: true,
   autoplay: {
-    delay: 2500,
+    delay: 6000,
     disableOnInteraction: false,
+    pauseOnMouseEnter: true,
   },
   pagination: {
     el: ".testimonial-slider-pagination",
@@ -46,25 +47,16 @@ const swiperOptions: SwiperOptions = {
           </div>
           <div class="col-12">
             <Swiper options={swiperOptions} class="testimonial-slider">
-              <SwiperWrapper class={"mb-12"}>
+              <SwiperWrapper class={"testimonial-slides mb-12"}>
                 {testimonial.data.testimonials.map(
                   (item: {
-                    avatar: string;
                     content: string;
                     name: string;
                     designation: string;
-                  }, index: number) => (
+                  }) => (
                     <SwiperSlide>
-                      <div
-                        class={`testimonial-card rounded-lg px-7 py-10 dark:bg-darkmode-light ${
-                          index % 3 === 0
-                            ? "bg-[#fff2ec]"
-                            : index % 3 === 1
-                              ? "bg-[#fff6e8]"
-                              : "bg-light"
-                        }`}
-                      >
-                        <div class="text-text-dark dark:text-white">
+                      <div class="testimonial-card flex w-full flex-col rounded-xl bg-light px-7 py-9 dark:bg-darkmode-light">
+                        <div class="flex items-center justify-between text-primary dark:text-darkmode-primary">
                           <svg
                             width="33"
                             height="20"
@@ -77,32 +69,22 @@ const swiperOptions: SwiperOptions = {
                               fill="currentColor"
                             />
                           </svg>
+                          <div class="flex gap-0.5" role="img" aria-label="5 στα 5 αστέρια">
+                            {[1, 2, 3, 4, 5].map(() => (
+                              <FaStar className="h-4 w-4" aria-hidden="true" />
+                            ))}
+                          </div>
                         </div>
                         <blockquote
-                          class="mt-8"
+                          class="mb-8 mt-6"
                           set:html={markdownify(item.content)}
                         />
-                        <div class="mt-11 flex items-center">
-                          <div class="text-text-dark dark:text-white">
-                            <ImageMod
-                              height={50}
-                              width={50}
-                              class="rounded-full"
-                              src={item.avatar}
-                              alt={item.name}
-                              format="webp"
-                            />
-                          </div>
-                          <div class="ml-4">
-                            <h3
-                              set:text={item.name}
-                              class="h5 font-primary font-semibold"
-                            />
-                            <p
-                              set:text={item.designation}
-                              class="text-text-dark dark:text-white"
-                            />
-                          </div>
+                        <div class="mt-auto">
+                          <h3
+                            set:text={item.name}
+                            class="h6 font-primary font-semibold"
+                          />
+                          <p set:text={item.designation} class="text-sm" />
                         </div>
                       </div>
                     </SwiperSlide>
