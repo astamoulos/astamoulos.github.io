@@ -34,6 +34,25 @@ const { business } = config;
   </section>
 
   <section class="section">
+    <div class="container about">
+      <PhotoSlot
+        name="portrait"
+        class="about-portrait"
+        alt={`${business.name}, ${business.role}`}
+        hint="Πορτρέτο της Μαριλούς, κατακόρυφο, με φυσικό φως."
+        art="bowl"
+      />
+      <div>
+        <h2>{about.title}</h2>
+        <p class="lead mt-7">{about.content}</p>
+        <p class="mt-9">
+          <a class="btn" href={about.button.link}>{about.button.label}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0">
     <div class="container">
       <h2 class="mb-10 max-w-[12em] md:mb-16">{features_title}</h2>
       <ServiceList features={features} />
@@ -60,23 +79,4 @@ const { business } = config;
   </section>
 
   <Reviews />
-
-  <section class="section">
-    <div class="container about">
-      <PhotoSlot
-        name="portrait"
-        class="about-portrait"
-        alt={`${business.name}, ${business.role}`}
-        hint="Πορτρέτο της Μαριλούς, κατακόρυφο, με φυσικό φως."
-        art="bowl"
-      />
-      <div>
-        <h2>{about.title}</h2>
-        <p class="lead mt-7">{about.content}</p>
-        <p class="mt-9">
-          <a class="btn" href={about.button.link}>{about.button.label}</a>
-        </p>
-      </div>
-    </div>
-  </section>
 </Base>

@@ -1,4 +1,5 @@
 ---
+import PhotoSlot from "@/components/PhotoSlot.astro";
 import config from "@/config/config.json";
 import social from "@/config/social.json";
 import Base from "@/layouts/Base.astro";
@@ -28,6 +29,15 @@ const { business } = config;
           </a>
         </div>
         <div>
+          <PhotoSlot
+            name="office"
+            class="mb-6 aspect-[9/5]"
+            alt="Το γραφείο της Μαριλούς Σταμούλου στον Βόλο"
+            hint="Το γραφείο, οριζόντια."
+            width={1200}
+            sizes="(min-width: 56rem) 35vw, 90vw"
+            optional
+          />
           <h3 class="mb-3">Το γραφείο</h3>
           <p class="mb-5">
             {business.street}, {business.city}
