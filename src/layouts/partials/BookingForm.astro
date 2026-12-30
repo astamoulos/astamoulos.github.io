@@ -72,13 +72,20 @@ const goals = [
   </div>
   <div class="form-row">
     <div class="field">
-      <label for="date">Ημερομηνία που σας βολεύει (προαιρετικά)</label>
-      <input id="date" type="date" />
+      <label for="date"
+        >Ημερομηνία που σας βολεύει <span data-optional>(προαιρετικά)</span
+        ></label
+      >
+      <input id="date" type="date" aria-describedby="date-hint" />
     </div>
     <div class="field">
-      <label for="time">Ώρα (προαιρετικά)</label>
-      <input id="time" type="time" />
+      <label for="time">Ώρα <span data-optional>(προαιρετικά)</span></label>
+      <input id="time" type="time" aria-describedby="date-hint" />
     </div>
+    <p class="form-hint" id="date-hint">
+      Αν διαλέξετε ημερομηνία, συμπληρώστε και μια ώρα, έστω και περίπου. Αλλιώς
+      αφήστε και τα δύο κενά.
+    </p>
   </div>
   <fieldset>
     <legend>Γιατί θέλετε να ξεκινήσετε; (προαιρετικά)</legend>
@@ -162,8 +169,16 @@ const goals = [
 
   // Google rejects a date without a time and the other way round
   const pairDateAndTime = () => {
-    time.required = Boolean(date.value);
-    date.required = Boolean(time.value);
+    const missing = "Συμπληρώστε και τα δύο, ή αφήστε και τα δύο κενά.";
+    [
+      [time, date],
+      [date, time],
+    ].forEach(([field, other]) => {
+      field.required = Boolean(other.value);
+      field.setCustomValidity(other.value && !field.value ? missing : "");
+      field.labels![0].querySelector<HTMLElement>("[data-optional]")!.hidden =
+        Boolean(other.value);
+    });
   };
   date.addEventListener("input", pairDateAndTime);
   time.addEventListener("input", pairDateAndTime);
