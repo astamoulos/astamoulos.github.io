@@ -1,111 +1,82 @@
 ---
 import ImageMod from "@/components/ImageMod.astro";
-import DynamicIcon from "@/helpers/DynamicIcon";
+import LineArt from "@/components/LineArt.astro";
+import PhotoSlot from "@/components/PhotoSlot.astro";
+import ServiceList from "@/components/ServiceList.astro";
+import config from "@/config/config.json";
 import Base from "@/layouts/Base.astro";
 import { getListPage } from "@/lib/contentParser.astro";
-import { markdownify } from "@/lib/utils/textConverter";
-import CallToAction from "@/partials/CallToAction.astro";
-import Testimonial from "@/partials/Testimonial.astro";
+import Reviews from "@/partials/Reviews.astro";
 
-const homepage = await getListPage("homepage", "-index");
-const call_to_action = await getListPage("ctaSection", "call-to-action");
-const testimonial = await getListPage("testimonialSection", "testimonial");
-
-const { banner, features } = homepage.data;
+const { banner, statement, about, features, features_title } = (
+  await getListPage("homepage", "-index")
+).data;
+const { business } = config;
 ---
 
 <Base>
-  <!-- Banner -->
-  <section class="section relative overflow-hidden pt-14">
-    <div class="pointer-events-none absolute -left-10 top-12 h-44 w-44 rounded-full bg-[#ed6a5a]/15 blur-2xl" />
-    <div class="pointer-events-none absolute right-0 top-4 h-56 w-56 rounded-full bg-[#f4b860]/20 blur-3xl hero-float" />
-    <div class="container">
-      <div class="row justify-center">
-        <div class="lg:col-7 md:col-9 mb-8 text-center">
-          <h1
-            set:html={markdownify(banner.title)}
-            class="mb-4 text-h3 lg:text-h1"
-          />
-          <p set:html={markdownify(banner.content)} class="mb-8" />
-          {
-            banner.button.enable && (
-              <a
-                class="btn btn-primary"
-                href={banner.button.link}
-                target={
-                  banner.button.link.startsWith("http") ? "_blank" : "_self"
-                }
-                rel="noopener"
-              >
-                {banner.button.label}
-              </a>
-            )
-          }
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1>{banner.title}</h1>
+        <p class="lead">{banner.content}</p>
+        <div class="hero-actions">
+          <a class="btn" href={banner.button.link}>{banner.button.label}</a>
+          <a class="link" href={`tel:${business.phone}`}>
+            {business.phone_label}
+          </a>
         </div>
-        {
-          banner.image && (
-            <div class="col-12 flex justify-center">
-              <ImageMod
-                src={banner.image}
-                height={380}
-                width={1200}
-                alt="Διαιτολόγος με μεζούρα στο γραφείο, με φορητό υπολογιστή και ένα μήλο"
-                class="mx-auto w-full max-w-5xl rounded-2xl shadow-xl dark:brightness-[.82]"
-                loading="eager"
-                format="webp"
-              />
-            </div>
-          )
-        }
+      </div>
+      <div class="hero-art">
+        <LineArt name="bowl" draw />
       </div>
     </div>
   </section>
-  <!-- /Banner -->
 
-  <!-- Services Preview -->
-  <section class="section-sm bg-gradient">
+  <section class="section">
     <div class="container">
-      <div class="row justify-center">
-        <div class="lg:col-8 mb-12 text-center">
-          <h2 class="mb-4">Βασικές Υπηρεσίες</h2>
-          <p>
-            Επιλέγουμε τη σωστή στρατηγική για εσάς, με στόχο πρακτικές αλλαγές
-            που μπορείτε να διατηρήσετε.
-          </p>
-        </div>
+      <h2 class="mb-10 max-w-[12em] md:mb-16">{features_title}</h2>
+      <ServiceList features={features} />
+      <p class="mt-10">
+        <a class="link text-dark" href="/services">Πώς γίνεται η συνεργασία</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="plate on-wine">
+    <div class="container">
+      <div class="plate-copy">
+        <h2>{statement.title}</h2>
+        <p class="lead mt-7">{statement.content}</p>
       </div>
-      <div class="row">
-        {
-          features.map((feature, index: number) => (
-            <div class="mb-8 md:col-6 lg:col-4">
-              <div class={`service-card flex h-full flex-col rounded-xl border border-border bg-body p-6 dark:border-darkmode-border dark:bg-darkmode-body ${index % 2 === 1 ? "service-card-alt" : ""}`}>
-                <span class="icon-badge mb-5">
-                  <DynamicIcon icon={feature.icon} aria-hidden="true" />
-                </span>
-                <h3 set:html={markdownify(feature.title)} class="h5 mb-3" />
-                <p set:html={markdownify(feature.content)} class="mb-5" />
-                <ul class="mb-5 list-disc space-y-2 pl-5">
-                  {feature.bulletpoints.map((bulletpoint: string) => (
-                    <li>{bulletpoint}</li>
-                  ))}
-                </ul>
-                {feature.button.enable && (
-                  <a
-                    class="btn btn-outline-primary btn-sm mt-auto self-start"
-                    href={feature.button.link}
-                  >
-                    {feature.button.label}
-                  </a>
-                )}
-              </div>
-            </div>
-          ))
-        }
+      <ImageMod
+        src={statement.image}
+        alt={statement.image_alt}
+        width={1120}
+        height={1036}
+        format="webp"
+      />
+    </div>
+  </section>
+
+  <Reviews />
+
+  <section class="section">
+    <div class="container about">
+      <PhotoSlot
+        name="portrait"
+        class="about-portrait"
+        alt={`${business.name}, ${business.role}`}
+        hint="Πορτρέτο της Μαριλούς, κατακόρυφο, με φυσικό φως."
+        art="bowl"
+      />
+      <div>
+        <h2>{about.title}</h2>
+        <p class="lead mt-7">{about.content}</p>
+        <p class="mt-9">
+          <a class="btn" href={about.button.link}>{about.button.label}</a>
+        </p>
       </div>
     </div>
   </section>
-  <!-- /Services Preview -->
-
-  <Testimonial testimonial={testimonial} />
-  <CallToAction call_to_action={call_to_action} />
 </Base>

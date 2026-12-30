@@ -1,6 +1,6 @@
 ---
-import TwSizeIndicator from "@/components/TwSizeIndicator.astro";
 import config from "@/config/config.json";
+import social from "@/config/social.json";
 import theme from "@/config/theme.json";
 import { plainify } from "@/lib/utils/textConverter";
 import Footer from "@/partials/Footer.astro";
@@ -11,9 +11,6 @@ import {
   GoogleTagmanagerNoscript,
 } from "@digi4care/astro-google-tagmanager";
 import { Font } from "astro:assets";
-import { ClientRouter } from "astro:transitions";
-import Announcement from "./helpers/Announcement";
-import SearchModal from "./helpers/SearchModal";
 
 // font families - extract font names for Font component (filter out type keys)
 const fontEntries = Object.entries(theme.fonts.font_family).filter(
@@ -33,6 +30,36 @@ export interface Props {
 // destructure frontmatter
 const { title, meta_title, description, image, noindex, canonical } =
   Astro.props;
+
+const { business, metadata, site } = config;
+const pageTitle = plainify(meta_title || title || "").trim();
+const fullTitle = pageTitle
+  ? `${pageTitle} | ${site.title}`
+  : metadata.meta_title;
+const metaDescription = plainify(
+  description || metadata.meta_description,
+).trim();
+const pageUrl = canonical || new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = new URL(image || metadata.meta_image, Astro.site).href;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "MedicalBusiness",
+  name: "MyNutrihome",
+  description: metadata.meta_description,
+  url: site.base_url,
+  image: imageUrl,
+  telephone: business.phone,
+  founder: { "@type": "Person", name: business.name, jobTitle: business.role },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: business.street,
+    addressLocality: business.city,
+    postalCode: business.postal_code,
+    addressCountry: "GR",
+  },
+  sameAs: social.main.map(({ link }) => link),
+};
 ---
 
 <!doctype html>
@@ -46,17 +73,9 @@ const { title, meta_title, description, image, noindex, canonical } =
     }
     <!-- favicon -->
     <link rel="shortcut icon" href={config.site.favicon} />
-    <!-- theme meta -->
-    <meta name="msapplication-TileColor" content="#000000" />
     <meta
       name="theme-color"
-      media="(prefers-color-scheme: light)"
-      content="#fff"
-    />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: dark)"
-      content="#000"
+      content={theme.colors.default.theme_color.primary}
     />
     <meta name="generator" content={Astro.generator} />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
@@ -65,97 +84,45 @@ const { title, meta_title, description, image, noindex, canonical } =
     {
       fontEntries.map(([key]) => {
         const cssVar = `--font-${key}` as any;
-        return <Font cssVariable={cssVar} preload />;
+        return (
+          <Font
+            cssVariable={cssVar}
+            preload={[
+              { subset: "greek", weight: "400" },
+              { subset: "greek", weight: "600" },
+            ]}
+          />
+        );
       })
     }
 
     <!-- responsive meta -->
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=5"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
 
-    <!-- title -->
-    <title>
-      {plainify(meta_title ? meta_title : title ? title : config.site.title)}
-    </title>
-
-    <!-- canonical url -->
-    {canonical && <link rel="canonical" href={canonical} item-prop="url" />}
-
-    <!-- noindex robots -->
+    <title>{fullTitle}</title>
+    <link rel="canonical" href={pageUrl} />
     {noindex && <meta name="robots" content="noindex,nofollow" />}
+    <meta name="description" content={metaDescription} />
+    <meta name="author" content={metadata.meta_author} />
 
-    <!-- meta-description -->
-    <meta
-      name="description"
-      content={plainify(
-        description ? description : config.metadata.meta_description,
-      )}
-    />
-
-    <ClientRouter />
-
-    <!-- author from config.json -->
-    <meta name="author" content={config.metadata.meta_author} />
-
-    <!-- og-title -->
-    <meta
-      property="og:title"
-      content={plainify(
-        meta_title ? meta_title : title ? title : config.site.title,
-      )}
-    />
-
-    <!-- og-description -->
-    <meta
-      property="og:description"
-      content={plainify(
-        description ? description : config.metadata.meta_description,
-      )}
-    />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:type" content="website" />
-    <meta
-      property="og:url"
-      content={`${config.site.base_url}/${Astro.url.pathname.replace("/", "")}`}
-    />
-
-    <!-- twitter-title -->
-    <meta
-      name="twitter:title"
-      content={plainify(
-        meta_title ? meta_title : title ? title : config.site.title,
-      )}
-    />
-
-    <!-- twitter-description -->
-    <meta
-      name="twitter:description"
-      content={plainify(
-        description ? description : config.metadata.meta_description,
-      )}
-    />
-
-    <!-- og-image -->
-    <meta
-      property="og:image"
-      content={`${config.site.base_url}${
-        image ? image : config.metadata.meta_image
-      }`}
-    />
-
-    <!-- twitter-image -->
-    <meta
-      name="twitter:image"
-      content={`${config.site.base_url}${
-        image ? image : config.metadata.meta_image
-      }`}
-    />
+    <meta property="og:locale" content="el_GR" />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={imageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData)}
+    />
   </head>
-  <body
-    class="flex flex-col min-h-screen items-center *:w-full [&>footer]:mt-auto"
-  >
+  <body>
+    <a class="skip-link" href="#main-content">Μετάβαση στο περιεχόμενο</a>
     {/* google tag manager noscript */}
     {
       config.google_tag_manager.enable && (
@@ -163,10 +130,7 @@ const { title, meta_title, description, image, noindex, canonical } =
       )
     }
 
-    <TwSizeIndicator />
-    <Announcement client:only="react" />
     <Header />
-    <SearchModal client:only="react" />
     <main id="main-content">
       <slot />
     </main>

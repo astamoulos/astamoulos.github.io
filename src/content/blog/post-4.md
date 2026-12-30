@@ -3,11 +3,10 @@ title: "Ενυδάτωση και ευεξία: ένας πρακτικός οδ
 meta_title: "Πώς να βελτιώσετε την ενυδάτωση"
 description: "Πρακτικές ιδέες για να ενισχύσετε την ενυδάτωση και τη συνολική ευεξία σας."
 date: 2024-08-12T05:00:00Z
-image: "/images/image-placeholder.png"
 categories: ["Ευεξία", "Tips"]
-author: "John Doe"
+author: "Μαριλού Σταμούλου"
 tags: ["ενυδάτωση", "ευεξία"]
-draft: false
+draft: true # δείγμα: γράψτε το κείμενο και αλλάξτε το σε false
 ---
 
 Nemo vel ad consectetur namut rutrum ex, venenatis sollicitudin urna. Aliquam erat volutpat. Integer eu ipsum sem. Ut bibendum lacus vestibulum maximus suscipit. Quisque vitae nibh iaculis neque blandit euismod.

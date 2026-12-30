@@ -1,0 +1,167 @@
+---
+/**
+ * The logo's line drawing, redrawn as vectors on the logo's own coordinates.
+ * Uses `currentColor` for the line and `--art-fill` for what hides behind it
+ * (set it to the background color of the section).
+ */
+export interface Props {
+  name: "bowl" | "pear" | "broccoli" | "grapes";
+  draw?: boolean;
+  /** Line thickness as a percentage of the drawing's width */
+  weight?: number;
+  class?: string;
+}
+
+const { name, draw = false, weight = 1, class: className } = Astro.props;
+
+const viewBox = {
+  bowl: "174 218 498 399",
+  pear: "355 332 140 186",
+  broccoli: "428 282 246 194",
+  grapes: "174 306 134 166",
+}[name];
+const stroke = (Number(viewBox.split(" ")[2]) * weight) / 100;
+
+const grapes = [
+  [281.7, 447, 20],
+  [218.5, 441, 20],
+  [202.3, 414.7, 21],
+  [246, 372, 20],
+  [248.3, 425, 20.5],
+  [222.3, 405.7, 20.5],
+  [280, 414.7, 20.5],
+  [217.3, 383.3, 20.5],
+  [284, 387, 20.5],
+  [249.7, 396, 20.5],
+];
+
+const has = (part: string) => name === "bowl" || name === part;
+---
+
+<svg
+  class:list={["art", { "art-draw": draw }, className]}
+  viewBox={viewBox}
+  fill="none"
+  stroke="currentColor"
+  stroke-width={stroke}
+  aria-hidden="true"
+  focusable="false"
+>
+  {
+    name === "bowl" && (
+      <g style="--d:.5s">
+        <path pathLength="1" d="M265 361C308 333 352 331 393 356" />
+        <path pathLength="1" d="M297 370C333 358 368 362 402 393" />
+        <path pathLength="1" d="M332 401 329.3 420M365.3 413.3 358.7 432.3" />
+      </g>
+    )
+  }
+  {
+    has("broccoli") && (
+      <g style="--d:.7s">
+        <path pathLength="1" d="M500 393C505 420 505 432 493.5 462" />
+        <path pathLength="1" d="M468 407C477 421 488 426 503 426" />
+        {name === "broccoli" && (
+          <path pathLength="1" d="M493.5 462C520 470 560 466 580 454" />
+        )}
+        <path pathLength="1" d="M520.7 393 526 437 536.5 390" />
+        <path pathLength="1" d="M564 404 552.3 442.3 590 425" />
+        <path pathLength="1" d="M594 443 579 455" />
+        <path
+          class="art-solid"
+          stroke="none"
+          d="M436 375A37.5 37.5 0 0 1 484 332C489 317 505 309 520.5 315A52 52 0 0 1 616.5 348.5C638 354 647 377 629.5 396A37 37 0 1 1 592.7 424.5C575 421 563 409 560.7 393.3C553 393 546 391 539.5 387.5C527 396 514 396 502.7 391C492 408 470 411 455 401.5C444 396 437 388 436 375Z"
+        />
+        <path pathLength="1" d="M436 377A37.5 37.5 0 0 1 505.5 351.5" />
+        <path
+          pathLength="1"
+          d="M484 332C489 317 505 309 520.5 315A52 52 0 1 1 584.3 390"
+        />
+        <path
+          pathLength="1"
+          d="M616.5 348.5C638 354 647 377 629.5 396A37 37 0 1 1 592.7 424.5C575 421 563 409 560.7 393.3C553 393 546 391 539.5 387.5C527 396 514 396 502.7 391C492 408 470 411 455 401.5"
+        />
+        {name === "broccoli" && (
+          <path pathLength="1" d="M455 401.5C443 396 437 388 436 376" />
+        )}
+      </g>
+    )
+  }
+  {
+    has("pear") && (
+      <g style="--d:.9s">
+        <path
+          class="art-solid"
+          pathLength="1"
+          d={
+            name === "pear"
+              ? "M402.5 407.5C378 417 364.7 438 364.7 464C364.7 494 392 512 425 512C458 512 485 494 485 464C485 440 474 419 452.5 409C456 389 443 376.7 427 376.7C411 376.7 397 388 402.5 407.5Z"
+              : "M364.7 462C365 436 378 417 402.5 407.5C397 388 411 376.7 427 376.7C443 376.7 456 389 452.5 409C474 419 485 440 485 462"
+          }
+        />
+
+        <path pathLength="1" d="M427.5 377V354C427.5 344 433 340 443 340" />
+        <path
+          class="art-solid"
+          pathLength="1"
+          d="M391 346.5C413 345 426 354 427 375.5C403 377 393 366 391 346.5Z"
+        />
+      </g>
+    )
+  }
+  {
+    has("grapes") && (
+      <g style="--d:.3s">
+        <path pathLength="1" d="M196 322.5C212 327 227 340 227.5 364" />
+        <path
+          class="art-solid"
+          pathLength="1"
+          d="M218 332C231 313 249 312 267 323.5C256 344 238 346 218 332Z"
+        />
+        {grapes.map(([cx, cy, r]) => (
+          <circle class="art-solid" pathLength="1" cx={cx} cy={cy} r={r} />
+        ))}
+      </g>
+    )
+  }
+  {
+    name === "bowl" && (
+      <>
+        <g>
+          <path
+            class="art-solid"
+            stroke="none"
+            d="M200 449C270 467 500 468 597 454L616 470 611 481 560 540H250L204 480Z"
+          />
+          <path pathLength="1" d="M200 449C270 467 500 468 597 454" />
+          <path pathLength="1" d="M200 446C197 460 200 470 204 480" />
+          <path pathLength="1" d="M616 469 611.5 481" />
+          <path
+            class="art-solid"
+            stroke="none"
+            d="M628.5 470A37 37 0 0 1 593 444L597 454 616 470Z"
+          />
+          <path pathLength="1" d="M592.7 444A37 37 0 0 0 628.5 470" />
+        </g>
+        {[undefined, "matrix(-1 0 0 1 815 0)"].map((transform) => (
+          <g transform={transform}>
+            <path
+              pathLength="1"
+              d="M327 640V617C326.5 604 326 595 322.5 588.5C290 580 255 567 234 546C212 525 191 485 199.5 481.5C212 478 236 510 247 522C254 528 266 529 277 532.5C283 546 305 556 334 564"
+            />
+            <path
+              pathLength="1"
+              d="M334 564C304 553 282 536 284 529C288 518 330 534 368 551C378 557 382 580 387 617V640"
+            />
+          </g>
+        ))}
+        <path pathLength="1" d="M384 592.5Q407.5 595 431 592.5" />
+        <path
+          class="art-heart"
+          pathLength="1"
+          d="M408.6 240A14.8 14.8 0 1 0 382.5 250L408.6 276 434.7 250A14.8 14.8 0 1 0 408.6 240Z"
+        />
+      </>
+    )
+  }
+</svg>

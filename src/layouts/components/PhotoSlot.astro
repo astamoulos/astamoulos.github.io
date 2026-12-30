@@ -1,0 +1,69 @@
+---
+/**
+ * A photo that appears as soon as its file exists.
+ * Save the photo as public/images/<name>.jpg (or .jpeg/.png/.webp) and rebuild.
+ * Until then: `yarn dev` shows a marked slot, the published site shows line art.
+ */
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import LineArt, { type Props as ArtProps } from "./LineArt.astro";
+
+interface Props {
+  name: string;
+  alt: string;
+  hint: string;
+  art?: ArtProps["name"];
+  width?: number;
+  sizes?: string;
+  /** Leave the slot out of the published site while the photo is missing */
+  optional?: boolean;
+  class?: string;
+}
+
+const {
+  name,
+  alt,
+  hint,
+  art = "pear",
+  width = 1200,
+  sizes = "(min-width: 56rem) 45vw, 90vw",
+  optional = false,
+  class: className,
+} = Astro.props;
+
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  "/public/images/*.{jpeg,jpg,png,webp}",
+);
+const match = Object.keys(images).find(
+  (path) => path.replace(/^.*\/|\.\w+$/g, "") === name,
+);
+const photo = match ? (await images[match]()).default : undefined;
+---
+
+{
+  (photo || import.meta.env.DEV || !optional) && (
+    <div class:list={["photo", { "photo-empty": !photo }, className]}>
+      {photo ? (
+        <Image
+          src={photo}
+          alt={alt}
+          widths={[480, 800, width]}
+          sizes={sizes}
+          format="webp"
+        />
+      ) : (
+        <>
+          <LineArt name={art} weight={0.7} />
+          {import.meta.env.DEV && (
+            <p class="photo-note">
+              <b>Θέση για φωτογραφία</b>
+              {hint}
+              <br />
+              Αρχείο: public/images/{name}.jpg
+            </p>
+          )}
+        </>
+      )}
+    </div>
+  )
+}

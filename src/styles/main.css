@@ -1,14 +1,12 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/forms";
 @plugin "@tailwindcss/typography";
-@plugin 'tailwind-bootstrap-grid';
-@custom-variant dark (&:where(.dark, .dark *));
 
 /* Auto-generated theme from "theme.json"*/
 @import "./generated-theme.css";
 
-@import "./safe.css";
-@import "./utilities.css";
+@theme {
+  --font-secondary: var(--font-primary);
+}
 
 @layer base {
   @import "./base.css";
@@ -16,7 +14,4 @@
 
 @layer components {
   @import "./components.css";
-  @import "./navigation.css";
-  @import "./buttons.css";
-  @import "./search.css";
 }

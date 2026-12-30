@@ -1,66 +1,80 @@
+@view-transition {
+  navigation: auto;
+}
+
+:root {
+  --coral: var(--color-primary);
+  --coral-deep: #b93726; /* coral that is dark enough for text on white */
+  --wine: var(--color-dark);
+  --blush: var(--color-light);
+  --lemon: #ffd666;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --space: clamp(4.5rem, 10vw, 9rem);
+}
+
 html {
-  @apply text-base-sm md:text-base;
-  /* keep space for the scrollbar so short pages don't shift sideways */
-  scrollbar-gutter: stable;
+  font-size: 106.25%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
-  @apply bg-body text-base dark:bg-darkmode-body font-primary font-normal leading-relaxed text-text dark:text-darkmode-text;
+  @apply font-primary bg-body text-text;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3,
-h4,
-h5,
-h6 {
-  @apply font-secondary font-semibold leading-tight text-text-dark dark:text-darkmode-text-dark;
+h4 {
+  color: var(--wine);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
-h1,
-.h1 {
-  @apply text-h1-sm md:text-h1;
+h1 {
+  font-size: clamp(2.6rem, 6.4vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
 }
 
-h2,
-.h2 {
-  @apply text-h2-sm md:text-h2;
+h2 {
+  font-size: clamp(2rem, 4.2vw, 3.75rem);
 }
 
-h3,
-.h3 {
-  @apply text-h3-sm md:text-h3;
+h3 {
+  font-size: clamp(1.4rem, 2.1vw, 1.9rem);
+  line-height: 1.15;
 }
 
-h4,
-.h4 {
-  @apply text-h4;
-}
-
-h5,
-.h5 {
-  @apply text-h5;
-}
-
-h6,
-.h6 {
-  @apply text-h6;
+p {
+  text-wrap: pretty;
 }
 
 b,
 strong {
-  @apply font-semibold;
+  font-weight: 600;
 }
 
-code {
-  @apply after:border-none;
+:focus-visible {
+  outline: 3px solid var(--wine);
+  outline-offset: 3px;
 }
 
-blockquote > p {
-  @apply my-0!;
+.on-wine :focus-visible {
+  outline-color: var(--lemon);
 }
 
-button {
-  @apply cursor-pointer;
+::selection {
+  background: var(--lemon);
+  color: var(--wine);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

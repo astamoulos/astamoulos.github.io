@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from "astro:content";
+import LineArt from "./LineArt.astro";
+
+interface Props {
+  features: CollectionEntry<"homepage">["data"]["features"];
+  detailed?: boolean;
+}
+const { features, detailed = false } = Astro.props;
+---
+
+<div>
+  {
+    features.map((feature) => (
+      <article class="service">
+        <div class="service-art">
+          <LineArt name={feature.art} weight={3.2} />
+        </div>
+        <h3>{feature.title}</h3>
+        <div>
+          <p>{feature.content}</p>
+          {detailed && (
+            <ul class="ticks">
+              {feature.bulletpoints.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </article>
+    ))
+  }
+</div>

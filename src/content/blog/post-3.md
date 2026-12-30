@@ -3,11 +3,10 @@ title: "Μεταβολισμός: τι τον επηρεάζει πραγματ�
 meta_title: "Μεταβολισμός και καθημερινές συνήθειες"
 description: "Μύθοι και αλήθειες για τον μεταβολισμό και πώς μπορείτε να τον υποστηρίξετε."
 date: 2024-07-01T05:00:00Z
-image: "/images/image-placeholder.png"
 categories: ["Μεταβολισμός", "Tips"]
-author: "John Doe"
+author: "Μαριλού Σταμούλου"
 tags: ["μεταβολισμός", "συνήθειες"]
-draft: false
+draft: true # δείγμα: γράψτε το κείμενο και αλλάξτε το σε false
 ---
 
 Nemo vel ad consectetur namut rutrum ex, venenatis sollicitudin urna. Aliquam erat volutpat. Integer eu ipsum sem. Ut bibendum lacus vestibulum maximus suscipit. Quisque vitae nibh iaculis neque blandit euismod.

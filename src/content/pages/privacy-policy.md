@@ -1,30 +1,35 @@
 ---
-title: "Privacy"
-meta_title: ""
-description: "this is meta description"
+title: "Πολιτική απορρήτου"
+description: "Ποια προσωπικά δεδομένα συλλέγει το mynutrihome.gr, γιατί και ποια δικαιώματα έχετε."
 draft: false
 ---
 
-#### Responsibility of Contributors
+Η σελίδα αυτή εξηγεί τι συμβαίνει με τα στοιχεία σας όταν χρησιμοποιείτε το mynutrihome.gr.
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Purus, donec nunc eros, ullamcorper id feugiat quisque aliquam sagittis. Sem turpis sed viverra massa gravida pharetra. Non dui dolor potenti eu dignissim fusce. Ultrices amet, in curabitur a arcu a lectus morbi id. Iaculis erat sagittis in tortor cursus. Molestie urna eu tortor, erat scelerisque eget. Nunc hendrerit sed interdum lacus. Lorem quis viverra sed
+## Ποιος είναι υπεύθυνος
 
-pretium, aliquam sit. Praesent elementum magna amet, tincidunt eros, nibh in leo. Malesuada purus, lacus, at aliquam suspendisse tempus. Quis tempus amet, velit nascetur sollicitudin. At sollicitudin eget amet in. Eu velit nascetur sollicitudin erhdfvssfvrgss eget viverra nec elementum. Lacus, facilisis tristique lectus in.
+Υπεύθυνη επεξεργασίας είναι η Μαριλού Σταμούλου, κλινική διαιτολόγος – διατροφολόγος, Κ. Καρτάλη 172, Βόλος 382 21, τηλέφωνο [698 756 6761](tel:+306987566761).
 
-#### Gathering of Personal Information
+## Ποια στοιχεία συλλέγονται
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Purus, donec nunc eros, ullamcorper id feugiat quisque aliquam sagittis. Sem turpis sed viverra massa gravida pharetra. Non dui dolor potenti eu dignissim fusce. Ultrices amet, in curabitur a arcu a lectus morbi id. Iaculis erat sagittis in tortor cursus. Molestie urna eu tortor, erat scelerisque eget. Nunc hendrerit sed interdum lacus. Lorem quis viverra sed
+Μόνο όσα συμπληρώνετε στη φόρμα για ραντεβού:
 
-#### Protection of Personal- Information
+- ονοματεπώνυμο, τηλέφωνο και email
+- ημερομηνία και ώρα που σας βολεύει
+- προαιρετικά, τον λόγο που θέλετε να ξεκινήσετε, τους στόχους σας και αν έχετε ξανακάνει δίαιτα
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Purus, donec nunc eros, ullamcorper id feugiat quisque aliquam sagittis. Sem turpis sed viverra massa gravida pharetra. Non dui dolor potenti eu dignissim fusce. Ultrices amet, in curabitur a arcu a lectus morbi id. Iaculis erat sagittis in tortor cursus.
+Ορισμένες από τις προαιρετικές απαντήσεις αφορούν την υγεία σας. Δεν χρειάζεται να τις συμπληρώσετε για να ζητήσετε ραντεβού.
 
-Molestie urna eu tortor, erat scelerisque eget. Nunc hendrerit sed interdum lacus. Lorem quis viverra sed
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Purus, donec nunc eros, ullamcorper id feugiat
+## Γιατί χρησιμοποιούνται
 
-#### Privacy Policy Changes
+Για να επικοινωνήσω μαζί σας, να οργανώσουμε το ραντεβού και να προετοιμάσω την πρώτη συνεδρία. Η επεξεργασία βασίζεται στη συγκατάθεσή σας, την οποία μπορείτε να ανακαλέσετε όποτε θέλετε.
 
-1. Sll the Themefisher items are designed to be with the latest , We check all
-2. comments that threaten or harm the reputation of any person or organization
-3. personal information including, but limited to, email addresses, telephone numbers
-4. Any Update come in The technology Customer will get automatic Notification.
+## Πού αποθηκεύονται
+
+Η φόρμα στέλνει τις απαντήσεις σας στο Google Forms, οπότε αποθηκεύονται στις υπηρεσίες της Google. Η σελίδα επικοινωνίας εμφανίζει επίσης χάρτη από το Google Maps, το οποίο μπορεί να χρησιμοποιεί cookies. Ισχύει η [πολιτική απορρήτου της Google](https://policies.google.com/privacy?hl=el).
+
+## Τα δικαιώματά σας
+
+Μπορείτε να ζητήσετε πρόσβαση στα στοιχεία σας, διόρθωση, διαγραφή, περιορισμό της επεξεργασίας ή αντίγραφό τους. Αρκεί να καλέσετε στο [698 756 6761](tel:+306987566761).
+
+Αν θεωρείτε ότι τα δεδομένα σας δεν προστατεύονται σωστά, μπορείτε να απευθυνθείτε στην [Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα](https://www.dpa.gr).

@@ -1,0 +1,33 @@
+---
+import { getListPage } from "@/lib/contentParser.astro";
+
+const { enable, title, rating, count, link, testimonials } = (
+  await getListPage("testimonialSection", "testimonial")
+).data;
+---
+
+{
+  enable && (
+    <section class="section reviews">
+      <div class="container">
+        <div class="reviews-head">
+          <h2 class="max-w-[12em]">{title}</h2>
+          <p class="reviews-score">
+            <b>{rating}</b>
+            <a class="link" href={link} target="_blank" rel="noopener">
+              {count}
+            </a>
+          </p>
+        </div>
+        <div class="reviews-list">
+          {testimonials.map(({ name, content }) => (
+            <figure>
+              <blockquote>{content}</blockquote>
+              <figcaption>{name}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,209 @@
+---
+/**
+ * Posts to the existing Google Form, so answers keep arriving where they
+ * already do. The `entry.*` names and the option values must match that form
+ * exactly: if a question changes there, change it here too.
+ */
+import config from "@/config/config.json";
+
+const FORM =
+  "https://docs.google.com/forms/d/e/1FAIpQLSdQ57aw07G2MIjat2Aosd8sE61X0RvIhk95S9gqhjFXEHfukA";
+const { business } = config;
+
+const reasons = [
+  ["Υγεία"],
+  ["Αλλαγή εμφάνισης / Εικόνα σώματος"],
+  ["Μείωση δυσφορίας"],
+  ["Άλλο"],
+];
+// [value in the Google Form, label shown here]
+const goals = [
+  ["Μείωση σωματικού βάρους"],
+  ["Αύξηση μυικής μάζας", "Αύξηση μυϊκής μάζας"],
+  ["Αύξηση σωματικού βάρους"],
+  ["Συντήρηση σωματικού βάρους"],
+  ["Βελτίωση βιοχημικών δεικτών"],
+  ["Ρύθμισης επιπέδων γλυκόζης", "Ρύθμιση επιπέδων γλυκόζης"],
+  ["Βελτίωση γαστρεντερικών διαταραχών"],
+  ["Βελτίωση διατροφής στην εγκυμοσύνη"],
+  ["Βελτίωση διατροφής στον θηλασμό"],
+];
+---
+
+<noscript>
+  <p class="form-message mb-8">
+    <a class="link" href={`${FORM}/viewform`}>Ανοίξτε τη φόρμα στο Google</a>
+    ή καλέστε στο {business.phone_label}.
+  </p>
+</noscript>
+
+<form
+  class="form"
+  id="booking"
+  action={`${FORM}/formResponse`}
+  method="post"
+  data-date="entry.2140675727"
+>
+  <div class="field">
+    <label for="name">Ονοματεπώνυμο</label>
+    <input id="name" name="entry.1544603619" autocomplete="name" required />
+  </div>
+  <div class="form-row">
+    <div class="field">
+      <label for="phone">Τηλέφωνο</label>
+      <input
+        id="phone"
+        name="entry.1299379948"
+        type="tel"
+        autocomplete="tel"
+        required
+      />
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        name="emailAddress"
+        type="email"
+        autocomplete="email"
+        required
+      />
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="field">
+      <label for="date">Ημερομηνία που σας βολεύει (προαιρετικά)</label>
+      <input id="date" type="date" />
+    </div>
+    <div class="field">
+      <label for="time">Ώρα (προαιρετικά)</label>
+      <input id="time" type="time" />
+    </div>
+  </div>
+  <fieldset>
+    <legend>Γιατί θέλετε να ξεκινήσετε; (προαιρετικά)</legend>
+    <div class="choices">
+      {
+        reasons.map(([value, label = value]) => (
+          <label>
+            <input type="checkbox" name="entry.233904944" value={value} />
+            <span>{label}</span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+  <fieldset data-max="2">
+    <legend>Έως 2 στόχοι (προαιρετικά)</legend>
+    <div class="choices">
+      {
+        goals.map(([value, label = value]) => (
+          <label>
+            <input type="checkbox" name="entry.498887676" value={value} />
+            <span>{label}</span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Έχετε ξανακάνει δίαιτα; (προαιρετικά)</legend>
+    <div class="choices">
+      {
+        ["Ναι", "Όχι"].map((value) => (
+          <label>
+            <input type="radio" name="entry.360445324" value={value} />
+            <span>{value}</span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+  <label class="consent">
+    <input type="checkbox" required />
+    <span>
+      Συμφωνώ να χρησιμοποιηθούν τα στοιχεία μου, και όσα αναφέρω για την υγεία
+      μου, για την οργάνωση του ραντεβού. <a class="link" href="/privacy-policy"
+        >Πολιτική απορρήτου</a
+      >
+    </span>
+  </label>
+  <div>
+    <button class="btn" type="submit">Αποστολή αιτήματος</button>
+  </div>
+  <p class="form-message" id="booking-error" role="alert" hidden>
+    Το αίτημα δεν στάλθηκε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά, ή καλέστε
+    στο <a class="link" href={`tel:${business.phone}`}>{business.phone_label}</a
+    >.
+  </p>
+</form>
+
+<div class="form-message" id="booking-done" tabindex="-1" hidden>
+  <h3 class="mb-3">Ευχαριστώ, το αίτημά σας στάλθηκε.</h3>
+  <p>
+    Θα επικοινωνήσω μαζί σας για να επιβεβαιώσουμε το ραντεβού. Αν δεν λάβετε
+    απάντηση, καλέστε με στο <a class="link" href={`tel:${business.phone}`}
+      >{business.phone_label}</a
+    >.
+  </p>
+</div>
+
+<script>
+  const form = document.getElementById("booking") as HTMLFormElement;
+  const date = document.getElementById("date") as HTMLInputElement;
+  const time = document.getElementById("time") as HTMLInputElement;
+  const error = document.getElementById("booking-error")!;
+  const done = document.getElementById("booking-done")!;
+  const submit = form.querySelector<HTMLButtonElement>("[type=submit]")!;
+
+  const now = new Date();
+  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+  date.min = now.toISOString().slice(0, 10);
+
+  // Google rejects a date without a time and the other way round
+  const pairDateAndTime = () => {
+    time.required = Boolean(date.value);
+    date.required = Boolean(time.value);
+  };
+  date.addEventListener("input", pairDateAndTime);
+  time.addEventListener("input", pairDateAndTime);
+
+  form.querySelectorAll<HTMLElement>("[data-max]").forEach((group) => {
+    const boxes = [...group.querySelectorAll<HTMLInputElement>("input")];
+    group.addEventListener("change", () => {
+      const full =
+        boxes.filter((box) => box.checked).length >= Number(group.dataset.max);
+      boxes.forEach((box) => (box.disabled = full && !box.checked));
+    });
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const body = new URLSearchParams();
+    new FormData(form).forEach((value, key) => body.append(key, String(value)));
+    if (date.value && time.value) {
+      const [year, month, day] = date.value.split("-").map(Number);
+      const [hour, minute] = time.value.split(":").map(Number);
+      Object.entries({ year, month, day, hour, minute }).forEach(
+        ([part, value]) =>
+          body.append(`${form.dataset.date}_${part}`, String(value)),
+      );
+    }
+
+    submit.disabled = true;
+    submit.textContent = "Γίνεται αποστολή…";
+    error.hidden = true;
+    try {
+      // Google does not let other sites read its reply, so only a network
+      // failure can be detected here
+      await fetch(form.action, { method: "POST", mode: "no-cors", body });
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    } catch {
+      error.hidden = false;
+      submit.disabled = false;
+      submit.textContent = "Αποστολή αιτήματος";
+    }
+  });
+</script>

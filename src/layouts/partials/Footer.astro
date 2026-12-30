@@ -1,41 +1,68 @@
 ---
-import Logo from "@/components/Logo.astro";
-import Social from "@/components/Social.astro";
 import config from "@/config/config.json";
 import menu from "@/config/menu.json";
 import social from "@/config/social.json";
-import { markdownify } from "@/lib/utils/textConverter";
 
-const { footer }: { footer: { name: string; url: string }[] } = menu;
+const { business, navigation_button, params } = config;
+const isContact = Astro.url.pathname.startsWith("/contact");
 ---
 
-<footer class="bg-light dark:bg-darkmode-light">
+<footer class="footer on-wine">
   <div class="container">
-    <div class="row items-center py-10">
-      <div class="mb-8 text-center lg:col-3 lg:mb-0 lg:text-left">
-        <Logo />
-      </div>
-      <div class="mb-8 text-center lg:col-6 lg:mb-0">
-        <ul>
-          {
-            footer.map((menu) => (
-              <li class="m-3 inline-block">
-                <a href={menu.url}>{menu.name}</a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <div class="mb-8 text-center lg:col-3 lg:mb-0 lg:mt-0 lg:text-right">
-        <Social source={social.main} className="social-icons" />
-      </div>
-    </div>
-  </div>
-  <div class="border-t border-border py-7 dark:border-darkmode-border">
-    <div
-      class="container text-center text-text-light dark:text-darkmode-text-light"
-    >
-      <p set:html={markdownify(config.params.copyright)} />
+    {
+      !isContact && (
+        <div class="footer-top">
+          <h2>Πάμε να ξεκινήσουμε;</h2>
+          <div class="footer-info">
+            <p>
+              <a
+                class="contact-phone !text-white hover:!text-[var(--lemon)]"
+                href={`tel:${business.phone}`}
+              >
+                {business.phone_label}
+              </a>
+            </p>
+            <p>
+              <a
+                class="link"
+                href={business.maps_link}
+                target="_blank"
+                rel="noopener"
+              >
+                {business.street}, {business.city} {business.postal_code}
+              </a>
+              <br />ή online, από όπου κι αν βρίσκεστε
+            </p>
+            <p>
+              <a class="btn btn-light" href={navigation_button.link}>
+                {navigation_button.label}
+              </a>
+            </p>
+          </div>
+        </div>
+      )
+    }
+    <div class="footer-bottom">
+      <p>{params.copyright}</p>
+      {
+        social.main.map(({ name, link }) => (
+          <a
+            class="link capitalize"
+            href={link}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {name}
+          </a>
+        ))
+      }
+      {
+        menu.footer.map(({ name, url }) => (
+          <a class="link" href={url}>
+            {name}
+          </a>
+        ))
+      }
     </div>
   </div>
 </footer>

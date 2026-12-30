@@ -1,47 +1,51 @@
 ---
-import ImageMod from "@/components/ImageMod.astro";
+import PhotoSlot from "@/components/PhotoSlot.astro";
+import config from "@/config/config.json";
 import Base from "@/layouts/Base.astro";
 import { getListPage } from "@/lib/contentParser.astro";
-import { markdownify } from "@/lib/utils/textConverter";
+import PageHeader from "@/partials/PageHeader.astro";
 import { render } from "astro:content";
 
 const aboutIndex = await getListPage("about", "-index");
 const { Content } = await render(aboutIndex);
-const { title, description, meta_title, image } = aboutIndex.data;
-
-if (aboutIndex.data.draft) {
-  return Astro.redirect("/404");
-}
+const { title, description, meta_title } = aboutIndex.data;
+const { business } = config;
 ---
 
-<Base
-  title={title}
-  meta_title={meta_title}
-  description={description}
-  image={image}
->
-  <section class="section-sm">
-    <div class="container">
-      <div class="row justify-center">
-        <div class="md:col-10 lg:col-8">
-          {
-            image && (
-              <ImageMod
-                class="mx-auto mb-6 rounded"
-                src={image}
-                width={1200}
-                height={600}
-                alt={title}
-                format="webp"
-              />
-            )
-          }
-          <h2 set:html={markdownify(title)} class="h3 mb-6" />
-          <div class="content">
-            <Content />
-          </div>
+<Base title={title} meta_title={meta_title} description={description}>
+  <PageHeader title={title} lead={business.role} art="grapes" />
+  <section class="section">
+    <div class="container about about-page">
+      <PhotoSlot
+        name="portrait"
+        class="about-portrait"
+        alt={`${business.name}, ${business.role}`}
+        hint="Πορτρέτο της Μαριλούς, κατακόρυφο, με φυσικό φως."
+        art="bowl"
+      />
+      <div>
+        <div class="content">
+          <Content />
         </div>
+        {
+          import.meta.env.DEV && (
+            <p class="todo mt-10 max-w-[42rem]">
+              <b>Λείπουν: σπουδές, άδεια άσκησης, λίγα προσωπικά λόγια</b>
+              Προσθέστε τα στο src/content/about/-index.md. Η σημείωση αυτή δεν
+              εμφανίζεται στο δημοσιευμένο site.
+            </p>
+          )
+        }
       </div>
     </div>
   </section>
+  <PhotoSlot
+    name="office"
+    class="h-[clamp(12.5rem,42vw,38rem)] [&_.art]:!w-[min(34rem,70%)]"
+    alt="Το γραφείο του MyNutrihome στον Βόλο"
+    hint="Ο χώρος του γραφείου, οριζόντια φωτογραφία."
+    width={1920}
+    sizes="100vw"
+    optional
+  />
 </Base>

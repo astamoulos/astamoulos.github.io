@@ -1,11 +1,11 @@
 ---
+import ServiceList from "@/components/ServiceList.astro";
 import Base from "@/layouts/Base.astro";
-import DynamicIcon from "@/helpers/DynamicIcon";
 import { getListPage } from "@/lib/contentParser.astro";
 import { markdownify } from "@/lib/utils/textConverter";
 import PageHeader from "@/partials/PageHeader.astro";
 
-const services = await getListPage("services", "-index");
+const { features } = (await getListPage("homepage", "-index")).data;
 const {
   title,
   meta_title,
@@ -16,80 +16,59 @@ const {
   packages_title,
   packages,
   cta,
-} = services.data;
+} = (await getListPage("services", "-index")).data;
 ---
 
 <Base title={title} meta_title={meta_title} description={description}>
-  <PageHeader title={title} />
+  <PageHeader title={title} art="broccoli" />
 
-  <section class="section-sm">
+  <section class="section">
     <div class="container">
-      <div class="row justify-center">
-        <div class="mb-14 text-center lg:col-8">
-          <p class="text-lg" set:html={markdownify(intro)} />
-        </div>
-      </div>
-
-      <h2 class="mb-10 text-center">{steps_title}</h2>
-      <div class="row">
-        {
-          steps.map((step, index: number) => (
-            <div class="mb-8 md:col-4">
-              <div class="service-card h-full rounded-xl border border-border bg-body p-7 dark:border-darkmode-border dark:bg-darkmode-body">
-                <div class="mb-5 flex items-center justify-between">
-                  <span class="icon-badge">
-                    <DynamicIcon icon={step.icon} aria-hidden="true" />
-                  </span>
-                  <span class="font-secondary text-h3 font-semibold text-border dark:text-darkmode-border">
-                    {index + 1}
-                  </span>
-                </div>
-                <h3 class="h5 mb-3">{step.title}</h3>
-                <p>{step.content}</p>
-              </div>
-            </div>
-          ))
-        }
-      </div>
+      <p class="lead mb-12 md:mb-16" set:html={markdownify(intro)} />
+      <ServiceList features={features} detailed />
     </div>
   </section>
 
-  <section class="section-sm bg-gradient">
+  <section class="section bg-light [--coral:#d94f3d]">
     <div class="container">
-      <h2 class="mb-10 text-center">{packages_title}</h2>
-      <div class="row">
+      <h2>{steps_title}</h2>
+      <ol class="thirds">
+        {
+          steps.map((step, index) => (
+            <li>
+              <span class="step-number" aria-hidden="true">
+                {index + 1}
+              </span>
+              <h3>{step.title}</h3>
+              <p>{step.content}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>{packages_title}</h2>
+      <div class="thirds">
         {
           packages.map((item) => (
-            <div class="mb-8 md:col-4">
-              <div class="service-card h-full rounded-xl border border-border bg-body p-7 dark:border-darkmode-border dark:bg-darkmode-body">
-                <span class="icon-badge mb-5">
-                  <DynamicIcon icon={item.icon} aria-hidden="true" />
-                </span>
-                <h3 class="h5 mb-4">{item.title}</h3>
-                <ul class="space-y-3">
-                  {item.items.map((text: string) => (
-                    <li class="flex gap-3">
-                      <DynamicIcon
-                        icon="TbCheck"
-                        aria-hidden="true"
-                        className="mt-1 h-5 w-5 shrink-0 text-primary dark:text-darkmode-primary"
-                      />
-                      <span>{text}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <div class="way">
+              <h3>{item.title}</h3>
+              <ul class="ticks">
+                {item.items.map((text) => (
+                  <li>{text}</li>
+                ))}
+              </ul>
             </div>
           ))
         }
       </div>
-    </div>
-  </section>
-
-  <section class="section-sm text-center">
-    <div class="container">
-      <h2 class="h3 mb-6">{cta.title}</h2>
-      <a class="btn btn-primary" href={cta.link}>{cta.label}</a>
+      <div class="mt-16 flex flex-wrap items-center gap-x-8 gap-y-5">
+        <p class="lead text-dark font-medium">{cta.title}</p>
+        <a class="btn" href={cta.link}>{cta.label}</a>
+      </div>
     </div>
   </section>
 </Base>

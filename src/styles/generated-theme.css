@@ -6,32 +6,21 @@
 
 @theme {
   /* === Colors === */
-  --color-primary: #CC4635;
-  --color-body: #F9F4EF;
-  --color-border: #E8D6C9;
-  --color-light: #F3E6DC;
-  --color-dark: #3F302B;
-  --color-text: #5A473F;
-  --color-text-dark: #2E231F;
-  --color-text-light: #7B655B;
-
-  /* === Darkmode Colors === */
-  --color-darkmode-primary: #F08A7E;
-  --color-darkmode-body: #2A211E;
-  --color-darkmode-border: #5B4740;
-  --color-darkmode-light: #342925;
-  --color-darkmode-dark: #F9F4EF;
-  --color-darkmode-text: #DECBC0;
-  --color-darkmode-text-dark: #F9F4EF;
-  --color-darkmode-text-light: #B89E92;
+  --color-primary: #ED6A5A;
+  --color-body: #FFFFFF;
+  --color-border: #EBCFCB;
+  --color-light: #FDEBE7;
+  --color-dark: #3B0D18;
+  --color-text: #5B3A41;
+  --color-text-dark: #3B0D18;
+  --color-text-light: #7A5A60;
 
   /* === Font Families === */
-  --font-primary: Source Sans 3, sans-serif;
-  --font-secondary: Source Serif 4, serif;
+  --font-primary: Geologica, sans-serif;
 
   /* === Font Sizes === */
-  --text-base: 16px;
-  --text-base-sm: 12.8px;
+  --text-base: 17px;
+  --text-base-sm: 13.600000000000001px;
   --text-h6: 1.2rem;
   --text-h6-sm: 1.08rem;
   --text-h5: 1.44rem;

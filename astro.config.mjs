@@ -4,6 +4,7 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import AutoImport from "astro-auto-import";
 import { defineConfig, fontProviders } from "astro/config";
+import fs from "node:fs";
 import remarkCollapse from "remark-collapse";
 import remarkToc from "remark-toc";
 import sharp from "sharp";
@@ -47,6 +48,15 @@ const fontsConfig = Object.entries(theme.fonts.font_family)
     };
   });
 
+// The articles page stays out of the sitemap until an article is published
+const BLOG_DIR = "./src/content/blog/";
+const hasPosts = fs
+  .readdirSync(BLOG_DIR)
+  .filter((file) => !file.startsWith("-"))
+  .some(
+    (file) => !/^draft: true/m.test(fs.readFileSync(BLOG_DIR + file, "utf8")),
+  );
+
 // https://astro.build/config
 export default defineConfig({
   site: config.site.base_url,
@@ -58,7 +68,7 @@ export default defineConfig({
   fonts: fontsConfig,
   integrations: [
     react(),
-    sitemap(),
+    sitemap({ filter: (page) => hasPosts || !page.includes("/blog") }),
     AutoImport({
       imports: [
         "@/shortcodes/Button",

@@ -2,42 +2,26 @@
   "colors": {
     "default": {
       "theme_color": {
-        "primary": "#CC4635",
-        "body": "#F9F4EF",
-        "border": "#E8D6C9",
-        "light": "#F3E6DC",
-        "dark": "#3F302B"
+        "primary": "#ED6A5A",
+        "body": "#FFFFFF",
+        "border": "#EBCFCB",
+        "light": "#FDEBE7",
+        "dark": "#3B0D18"
       },
       "text_color": {
-        "text": "#5A473F",
-        "text_dark": "#2E231F",
-        "text_light": "#7B655B"
-      }
-    },
-    "darkmode": {
-      "theme_color": {
-        "primary": "#F08A7E",
-        "body": "#2A211E",
-        "border": "#5B4740",
-        "light": "#342925",
-        "dark": "#F9F4EF"
-      },
-      "text_color": {
-        "text": "#DECBC0",
-        "text_dark": "#F9F4EF",
-        "text_light": "#B89E92"
+        "text": "#5B3A41",
+        "text_dark": "#3B0D18",
+        "text_light": "#7A5A60"
       }
     }
   },
   "fonts": {
     "font_family": {
-      "primary": "Source+Sans+3:wght@400;600;700",
-      "primary_type": "sans-serif",
-      "secondary": "Source+Serif+4:wght@600;700",
-      "secondary_type": "serif"
+      "primary": "Geologica:wght@400;500;600",
+      "primary_type": "sans-serif"
     },
     "font_size": {
-      "base": "16",
+      "base": "17",
       "scale": "1.2"
     }
   }

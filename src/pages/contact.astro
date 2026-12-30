@@ -1,66 +1,67 @@
 ---
+import config from "@/config/config.json";
 import social from "@/config/social.json";
-import Social from "@/components/Social.astro";
 import Base from "@/layouts/Base.astro";
 import { getListPage } from "@/lib/contentParser.astro";
+import BookingForm from "@/partials/BookingForm.astro";
 import PageHeader from "@/partials/PageHeader.astro";
 
-const contactIndex = await getListPage("contact", "-index");
-const { title, description, meta_title, image } = contactIndex.data;
-
-if (contactIndex.data.draft) {
-  return Astro.redirect("/404");
-}
+const { title, description, meta_title } = (
+  await getListPage("contact", "-index")
+).data;
+const { business } = config;
 ---
 
-<Base
-  title={title}
-  meta_title={meta_title}
-  description={description}
-  image={image}
->
-  <PageHeader title={title} />
-  <section class="section-sm">
-    <div class="container">
-      <div class="row gap-y-10">
-        <div class="mx-auto md:col-10 lg:col-6">
-          <div class="mb-10 rounded bg-light p-6 dark:bg-darkmode-light">
-            <a class="btn btn-primary w-full text-center" href="tel:+306987566761">Καλέστε τώρα: +30 698 756 6761</a>
-          </div>
-
-          <div class="rounded bg-light p-4 dark:bg-darkmode-light">
-            <h3 class="h5 mb-4 px-2 pt-2">Φόρμα Επικοινωνίας</h3>
-            <div class="overflow-hidden rounded-lg bg-white">
-              <iframe
-                title="Google Contact Form"
-                src="https://docs.google.com/forms/d/e/1FAIpQLSdQ57aw07G2MIjat2Aosd8sE61X0RvIhk95S9gqhjFXEHfukA/viewform?embedded=true"
-                class="block h-[2500px] w-full border-0 md:h-[1950px]"
-                loading="lazy"
+<Base title={title} meta_title={meta_title} description={description}>
+  <PageHeader title={title} art="pear" />
+  <section class="section">
+    <div class="container contact">
+      <div>
+        <h2 class="mb-10 !text-[clamp(1.8rem,3vw,2.6rem)]">Ζητήστε ραντεβού</h2>
+        <BookingForm />
+      </div>
+      <div class="contact-details">
+        <div>
+          <h2 class="mb-4 !text-[clamp(1.8rem,3vw,2.6rem)]">Ή καλέστε με</h2>
+          <a class="contact-phone" href={`tel:${business.phone}`}>
+            {business.phone_label}
+          </a>
+        </div>
+        <div>
+          <h3 class="mb-3">Το γραφείο</h3>
+          <p class="mb-5">
+            {business.street}, {business.city}
+            {business.postal_code}<br />
+            <a
+              class="link text-dark"
+              href={business.maps_link}
+              target="_blank"
+              rel="noopener">Οδηγίες στο Google Maps</a
+            >
+          </p>
+          <iframe
+            class="map"
+            title="Χάρτης: το γραφείο στον Βόλο"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3084.671950747229!2d22.949757299999995!3d39.363664899999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x21759bf2ac5c318d%3A0xc791db0dc99e4653!2zzpzOsc-BzrnOu86_z40gzqPPhM6xzrzOv8-NzrvOv8-FIC0gTXlOdXRyaWhvbWU!5e0!3m2!1sel!2sgr!4v1775639732610!5m2!1sel!2sgr"
+          ></iframe>
+        </div>
+        <p class="flex flex-wrap gap-x-7 gap-y-3">
+          {
+            social.main.map(({ name, link }) => (
+              <a
+                class="link text-dark capitalize"
+                href={link}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-              </iframe>
-            </div>
-          </div>
-        </div>
-
-        <div class="mx-auto self-start md:col-10 lg:sticky lg:top-24 lg:col-6">
-          <div class="rounded bg-light p-4 dark:bg-darkmode-light">
-            <h3 class="h5 mb-2 px-2 pt-2">Το γραφείο στον χάρτη</h3>
-            <p class="mb-4 px-2">Κ. Καρτάλη 172, Βόλος 382 21</p>
-            <iframe
-              title="Google Maps"
-              class="h-[380px] w-full rounded border-0"
-              allowfullscreen
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3084.671950747229!2d22.949757299999995!3d39.363664899999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x21759bf2ac5c318d%3A0xc791db0dc99e4653!2zzpzOsc-BzrnOu86_z40gzqPPhM6xzrzOv8-NzrvOv8-FIC0gTXlOdXRyaWhvbWU!5e0!3m2!1sel!2sgr!4v1775639732610!5m2!1sel!2sgr">
-            </iframe>
-          </div>
-
-          <div class="mt-10 rounded bg-light p-6 dark:bg-darkmode-light">
-            <h3 class="h5 mb-3">Ακολουθήστε με στα social</h3>
-            <Social source={social.main} className="social-icons" />
-          </div>
-        </div>
+                {name}
+              </a>
+            ))
+          }
+        </p>
       </div>
     </div>
   </section>

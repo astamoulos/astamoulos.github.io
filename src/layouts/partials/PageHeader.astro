@@ -1,17 +1,26 @@
 ---
-import Breadcrumbs from "@/components/Breadcrumbs.astro";
-import { humanize } from "@/lib/utils/textConverter";
+import LineArt, { type Props as ArtProps } from "@/components/LineArt.astro";
 
-const { title = "" }: { title?: string } = Astro.props;
+interface Props {
+  title: string;
+  lead?: string;
+  art?: ArtProps["name"];
+}
+const { title, lead, art } = Astro.props;
 ---
 
-<section>
-  <div class="container text-center">
-    <div
-      class="rounded-2xl bg-gradient-to-b from-body to-light px-8 py-14 dark:from-darkmode-body dark:to-darkmode-light"
-    >
-      <h1 set:text={humanize(title)} />
-      <Breadcrumbs className="mt-6" />
+<section class:list={["page-head", { "has-art": art }]}>
+  <div class="container">
+    <div class="page-head-copy">
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
     </div>
+    {
+      art && (
+        <div class="page-head-art">
+          <LineArt name={art} weight={1.7} draw />
+        </div>
+      )
+    }
   </div>
 </section>

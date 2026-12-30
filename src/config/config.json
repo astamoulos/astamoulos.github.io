@@ -3,55 +3,39 @@
     "title": "mynutrihome",
     "base_url": "https://mynutrihome.gr",
     "base_path": "/",
-    "favicon": "/images/favicon.png",
-    "logo": "/images/logo-mark.png",
-    "logo_darkmode": "/images/logo-mark.png",
-    "logo_width": "55",
-    "logo_height": "44",
-    "logo_text": "mynutrihome"
+    "favicon": "/images/favicon.png"
   },
-
   "settings": {
-    "search": true,
-    "sticky_header": true,
-    "theme_switcher": true,
-    "default_theme": "system",
-    "pagination": 2,
+    "pagination": 6,
     "summary_length": 200,
     "blog_folder": "blog"
   },
-
-  "announcement": {
-    "enable": false,
-    "content": "",
-    "expire_days": 7
-  },
-
   "params": {
-    "contact_form_action": "#",
-    "copyright": "© 2026 mynutrihome. Με επιστημονική φροντίδα και σεβασμό στον άνθρωπο."
+    "copyright": "© 2026 mynutrihome · Μαριλού Σταμούλου"
   },
-
   "navigation_button": {
     "enable": true,
-    "label": "Κλείσε Ραντεβού",
+    "label": "Κλείστε ραντεβού",
     "link": "/contact"
   },
-
   "google_tag_manager": {
     "enable": false,
     "gtm_id": "GTM-XXXXXX"
   },
-
-  "disqus": {
-    "enable": false,
-    "shortname": "themefisher-template",
-    "settings": {}
-  },
-
   "metadata": {
     "meta_author": "mynutrihome",
     "meta_image": "/images/og-image.jpg",
-    "meta_description": "Ολιστική διατροφική καθοδήγηση για απώλεια βάρους, αθλητική απόδοση και κλινική υποστήριξη."
+    "meta_description": "Η Μαριλού Σταμούλου είναι κλινική διαιτολόγος – διατροφολόγος στον Βόλο. Εξατομικευμένη διατροφή για απώλεια βάρους, άθληση και κλινικές ανάγκες, στο γραφείο ή online.",
+    "meta_title": "Μαριλού Σταμούλου | Κλινική διαιτολόγος στον Βόλο"
+  },
+  "business": {
+    "name": "Μαριλού Σταμούλου",
+    "role": "Κλινική διαιτολόγος – διατροφολόγος",
+    "phone": "+306987566761",
+    "phone_label": "698 756 6761",
+    "street": "Κ. Καρτάλη 172",
+    "city": "Βόλος",
+    "postal_code": "382 21",
+    "maps_link": "https://www.google.com/maps/search/?api=1&query=MyNutrihome%2C%20%CE%9A.%20%CE%9A%CE%B1%CF%81%CF%84%CE%AC%CE%BB%CE%B7%20172%2C%20%CE%92%CF%8C%CE%BB%CE%BF%CF%82"
   }
 }

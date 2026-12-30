@@ -1,0 +1,54 @@
+---
+import BlogCard from "@/components/BlogCard.astro";
+import Pagination from "@/components/Pagination.astro";
+import config from "@/config/config.json";
+import social from "@/config/social.json";
+import Base from "@/layouts/Base.astro";
+import { getListPage, getSinglePage } from "@/lib/contentParser.astro";
+import { sortByDate } from "@/lib/utils/sortFunctions";
+import PageHeader from "@/partials/PageHeader.astro";
+
+const { page = 1 }: { page?: number } = Astro.props;
+const { pagination, blog_folder } = config.settings;
+
+const { title, meta_title, description } = (await getListPage("blog", "-index"))
+  .data;
+const posts = sortByDate(await getSinglePage("blog"));
+const visible = posts.slice((page - 1) * pagination, page * pagination);
+const instagram = social.main.find(({ name }) => name === "instagram");
+---
+
+<Base
+  title={title}
+  meta_title={meta_title}
+  description={description}
+  noindex={posts.length === 0}
+>
+  <PageHeader title={title} art="broccoli" />
+  <section class="section">
+    <div class="container">
+      {visible.map((post) => <BlogCard data={post} />)}
+      {
+        posts.length === 0 && (
+          <p class="lead">
+            Τα πρώτα άρθρα ετοιμάζονται. Μέχρι τότε, θα με βρείτε στο{" "}
+            <a
+              class="link text-dark"
+              href={instagram?.link}
+              target="_blank"
+              rel="noopener"
+            >
+              Instagram
+            </a>
+            .
+          </p>
+        )
+      }
+      <Pagination
+        section={blog_folder}
+        currentPage={page}
+        totalPages={Math.ceil(posts.length / pagination)}
+      />
+    </div>
+  </section>
+</Base>
