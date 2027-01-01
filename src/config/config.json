@@ -11,7 +11,7 @@
     "blog_folder": "blog"
   },
   "params": {
-    "copyright": "© 2026 mynutrihome · Μαριλού Σταμούλου"
+    "copyright": "© 2027 mynutrihome · Μαριλού Σταμούλου"
   },
   "navigation_button": {
     "enable": true,
@@ -36,6 +36,12 @@
     "street": "Κ. Καρτάλη 172",
     "city": "Βόλος",
     "postal_code": "382 21",
+    "booking_link": "https://calendar.app.google/3sfV231PutHZRFrm7",
+    "hours_label": "Δευτέρα – Παρασκευή",
+    "hours": [
+      { "opens": "09:00", "closes": "14:00" },
+      { "opens": "17:00", "closes": "20:00" }
+    ],
     "maps_link": "https://www.google.com/maps/search/?api=1&query=MyNutrihome%2C%20%CE%9A.%20%CE%9A%CE%B1%CF%81%CF%84%CE%AC%CE%BB%CE%B7%20172%2C%20%CE%92%CF%8C%CE%BB%CE%BF%CF%82"
   }
 }

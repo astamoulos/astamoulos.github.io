@@ -58,6 +58,11 @@ const structuredData = {
     postalCode: business.postal_code,
     addressCountry: "GR",
   },
+  openingHoursSpecification: business.hours.map((hours) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    ...hours,
+  })),
   sameAs: social.main.map(({ link }) => link),
 };
 ---

@@ -2,7 +2,7 @@
 enable: true
 title: "Τι λένε όσοι συνεργάστηκαν μαζί μου"
 rating: "5/5"
-count: "38 κριτικές στο Google"
+count: "39 κριτικές στο Google"
 link: "https://share.google/Ch3jQ1AJEr7TwTRSW"
 
 # Testimonials (verbatim from Google reviews, names shortened to initials)

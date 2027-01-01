@@ -15,10 +15,26 @@ const { business } = config;
 
 <Base title={title} meta_title={meta_title} description={description}>
   <PageHeader title={title} art="pear" />
+  <section class="booking">
+    <div class="container booking-row">
+      <div>
+        <h2>Διαλέξτε ώρα για το ραντεβού σας</h2>
+        <p class="lead mt-5">
+          Δείτε τις διαθέσιμες ώρες και κλείστε όποια σας βολεύει. Το ραντεβού
+          γίνεται στο γραφείο ή online.
+        </p>
+      </div>
+      <a class="btn" href={business.booking_link} target="_blank" rel="noopener"
+        >Δείτε τις διαθέσιμες ώρες</a
+      >
+    </div>
+  </section>
   <section class="section">
     <div class="container contact">
       <div>
-        <h2 class="mb-10 !text-[clamp(1.8rem,3vw,2.6rem)]">Ζητήστε ραντεβού</h2>
+        <h2 class="mb-10 !text-[clamp(1.8rem,3vw,2.6rem)]">
+          Ή συμπληρώστε τη φόρμα
+        </h2>
         <BookingForm />
       </div>
       <div class="contact-details">
@@ -48,6 +64,15 @@ const { business } = config;
               target="_blank"
               rel="noopener">Οδηγίες στο Google Maps</a
             >
+          </p>
+          <h3 class="mb-3">Ωράριο</h3>
+          <p class="mb-7">
+            {business.hours_label}<br />
+            {
+              business.hours
+                .map(({ opens, closes }) => `${opens}–${closes}`)
+                .join(" και ")
+            }
           </p>
           <iframe
             class="map"
